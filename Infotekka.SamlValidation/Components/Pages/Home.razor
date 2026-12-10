@@ -1,0 +1,57 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Simple SAML Validator</PageTitle>
+
+<div class="card mb-2">
+    <div class="card-body">
+        <h5 class="card-title">Simple SAML Validator</h5>
+        <p class="card-text">This is a simple SAML validator that checks the validity of a SAML document and its digital signature.</p>
+        <p class="card-text">Enter your SAML content in the text area below and click the "Validate SAML" button to check its validity.</p>
+        @if (IsValidResponse.HasValue) {
+            <div class="my-1">
+                @if (IsValidResponse.Value) {
+                    <div class="alert alert-success" role="alert">
+                        The SAML Response signature is valid.
+                    </div>
+                } else {
+                    <div class="alert alert-danger" role="alert">
+                        The SAML Response signature is invalid.
+                    </div>
+                }
+            </div>
+        }
+        @if (IsValidAssertion.HasValue) {
+            <div class="my-1">
+                @if (IsValidAssertion.Value) {
+                    <div class="alert alert-success" role="alert">
+                        The SAML Assertion signature is valid.
+                    </div>
+                } else {
+                    <div class="alert alert-danger" role="alert">
+                        The SAML Assertion signature is invalid.
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+<div class="card mb-2">
+    <div class="card-body">
+        <div class="mb-2">
+            <InputTextArea @bind-Value="XmlContent" class="form-control" rows="10" placeholder="Enter SAMLResponse here..." />
+        </div>
+        <div>
+            <button type="button" class="btn btn-primary" @onclick="ValidateTextArea">Validate SAML</button>
+            <button type="button" class="btn btn-outline-danger" @onclick="ResetForm">Start Over</button>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header">Output</div>
+    <div class="list-group list-group-flush">
+        @foreach (var n in ValidationLog) {
+            <div class="list-group-item">@n</div>
+        }
+    </div>
+</div>
