@@ -73,25 +73,25 @@ namespace Infotekka.SamlValidation.Components.Pages
                     ValidationLog.Add("Checking assertion signature...");
 
                     var assertionNode = xmlDoc?
-                        .ChildNodes
-                        .Cast<XmlNode>()
-                        .First(w => w is XmlElement)
-                        .ChildNodes
-                        .Cast<XmlNode>()
-                        .Where(w => w.LocalName == "Assertion")
+                        .GetElementsByTagName("Response", xmlDoc!.DocumentElement!.NamespaceURI)
                         .Cast<XmlElement>()
-                        .FirstOrDefault();
+                        .First()
+                        .ChildNodes
+                        .Cast<XmlNode>()
+                        .FirstOrDefault(w => w.LocalName == "Assertion")
+                        as XmlElement;
 
                     if (assertionNode != null) {
-                        ValidationLog.Add($"Found assertion node with ID: {assertionNode.Attributes["ID"]?.Value}");
+                        var assertionId = assertionNode.Attributes["ID"]?.Value;
+                        ValidationLog.Add($"Found assertion node with ID: {assertionId}");
                         var assertionXml = assertionNode.OuterXml;
                         var assertionBytes = System.Text.Encoding.UTF8.GetBytes(assertionXml);
 
                         IsValidAssertion = XmlUtility.VerifyXmlSignature(assertionBytes);
                         if (!IsValidAssertion.Value) {
                             ValidationLog.Add("Standard XML signature verification failed, attempting to verify by reference ID...");
-                            if (!String.IsNullOrWhiteSpace(responseId)) {
-                                IsValidAssertion = XmlUtility.VerifyXmlSignatureByRef(xmlData, responseId);
+                            if (!String.IsNullOrWhiteSpace(assertionId)) {
+                                IsValidAssertion = XmlUtility.VerifyXmlSignatureByRef(xmlData, assertionId);
                             } else {
                                 ValidationLog.Add("Unable to determine assertion ID.");
                             }
