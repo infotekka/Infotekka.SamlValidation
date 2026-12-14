@@ -1,0 +1,10 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "prism@1.30.0",
+      "destination": "wwwroot/lib/prism/"
+    }
+  ]
+}

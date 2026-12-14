@@ -1,4 +1,6 @@
 <Solution>
-  <Folder Name="/0. Resources/" />
+  <Folder Name="/0. Resources/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="Infotekka.SamlValidation/Infotekka.SamlValidation.csproj" />
 </Solution>

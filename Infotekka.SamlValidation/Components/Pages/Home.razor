@@ -1,6 +1,10 @@
 ﻿@page "/"
 @rendermode InteractiveServer
 
+<HeadContent>
+    <link rel="stylesheet" href="lib/prism/themes/prism.min.css" />
+</HeadContent>
+
 <PageTitle>Simple SAML Validator</PageTitle>
 
 <div class="card mb-2">
@@ -51,10 +55,11 @@
     <div style="max-width: 1200px;">
         <div class="card mb-2">
             <div class="card-body">
-                <pre><code>@rawXml</code></pre>
+                <pre><code class="language-xml">@rawXml</code></pre>
             </div>
         </div>
     </div>
+    <script src="lib/prism/prism.min.js"></script>
 }
 <div class="card mb-2">
     <div class="card-body">
